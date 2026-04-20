@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - Café Nube</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        :root {
+            --cafe-brown: #4B2E2B;
+            --cafe-cream: #F5E6D3;
+            --cafe-accent: #C8A27C;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--cafe-cream);
+            color: #333;
+        }
+
+        .navbar {
+            background-color: var(--cafe-brown);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: #FFF8F0 !important;
+        }
+
+        .nav-link {
+            color: #FFF8F0 !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: all 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--cafe-accent) !important;
+        }
+
+        .section {
+            padding: 120px 0;
+        }
+
+        .section-title {
+            color: var(--cafe-brown);
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 3px;
+            background-color: var(--cafe-accent);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .form-container {
+            background-color: white;
+            padding: 50px 40px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-control {
+            border-radius: 12px;
+            padding: 12px 16px;
+            border: 2px solid #e0d0b8;
+        }
+
+        .form-control:focus {
+            border-color: var(--cafe-accent);
+            box-shadow: 0 0 0 0.2rem rgba(200, 162, 124, 0.25);
+        }
+
+        .btn-custom {
+            background-color: var(--cafe-accent);
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .btn-custom:hover {
+            background-color: #a67c52;
+            transform: translateY(-3px);
+        }
+
+        .info-box {
+            background-color: #FFF8F0;
+            padding: 30px;
+            border-radius: 20px;
+            height: 100%;
+        }
+
+        /* Modal de éxito */
+        .success-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 400px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .modal-content i {
+            font-size: 4rem;
+            color: #4B2E2B;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">☁️ Café Nube</a>
+        
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
+                <li class="nav-item"><a class="nav-link active" href="contacto.html">Contacto</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="section" style="padding-top: 140px;">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Contáctanos</h2>
+            <p class="lead text-muted">Estamos aquí para escucharte. ¡Escríbenos!</p>
+        </div>
+
+        <div class="row g-5">
+
+            <div class="col-lg-7">
+                <div class="form-container">
+                    <form id="contactForm">
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Nombre completo <span class="text-danger">*</span></label>
+                            <input type="text" id="nombre" class="form-control" placeholder="Tu nombre" required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Correo electrónico <span class="text-danger">*</span></label>
+                            <input type="email" id="email" class="form-control" placeholder="ejemplo@correo.com" required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Asunto</label>
+                            <input type="text" id="asunto" class="form-control" placeholder="¿En qué podemos ayudarte?">
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Mensaje <span class="text-danger">*</span></label>
+                            <textarea id="mensaje" class="form-control" rows="6" placeholder="Escribe tu mensaje aquí..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-custom w-100">
+                            <i class="fas fa-paper-plane me-2"></i> Enviar mensaje
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="info-box">
+                    <h4 class="mb-4">Visítanos o escríbenos</h4>
+                    
+                    <div class="mb-4">
+                        <i class="fas fa-map-marker-alt fa-2x text-muted mb-3"></i>
+                        <h5>Dirección</h5>
+                        <p>Av. Insurgentes Sur 1234<br>Col. Del Valle, Ciudad de México</p>
+                    </div>
+
+                    <div class="mb-4">
+                        <i class="fas fa-phone fa-2x text-muted mb-3"></i>
+                        <h5>Teléfono</h5>
+                        <p>(55) 1234-5678</p>
+                    </div>
+
+                    <div class="mb-4">
+                        <i class="fas fa-clock fa-2x text-muted mb-3"></i>
+                        <h5>Horario</h5>
+                        <p>Lunes a Domingo<br>8:00 am - 10:00 pm</p>
+                    </div>
+
+                    <div>
+                        <i class="fas fa-envelope fa-2x text-muted mb-3"></i>
+                        <h5>Correo</h5>
+                        <p>contacto@cafenube.mx</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div id="successModal" class="success-modal">
+    <div class="modal-content">
+        <i class="fas fa-check-circle"></i>
+        <h3>¡Mensaje enviado con éxito!</h3>
+        <p>Gracias por contactarnos. Te responderemos lo más pronto posible.</p>
+        <button class="btn btn-custom mt-3" onclick="closeModal()">Cerrar</button>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <p><strong>☁️ Café Nube</strong><br>
+                Ciudad de México • Desde 2026</p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <p>© 2026 Café Nube - Todos los derechos reservados</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+        e.preventDefault(); // Evita que recargue la página
+
+        const nombre = document.getElementById('nombre').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const mensaje = document.getElementById('mensaje').value.trim();
+
+        if (nombre === '' || email === '' || mensaje === '') {
+            alert('Por favor completa los campos obligatorios (Nombre, Correo y Mensaje)');
+            return;
+        }
+
+        document.getElementById('successModal').style.display = 'flex';
+
+        this.reset();
+    });
+
+    function closeModal() {
+        document.getElementById('successModal').style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
